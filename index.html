@@ -60,7 +60,10 @@
 <section id="book" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>守護者図鑑</h2></div><p class="intro">発見した守護者を確認しよう。</p><div id="bookCards" class="cards"></div></section>
 <section id="detail" class="screen"><div class="top"><button class="back" onclick="showBook()">← 図鑑へ</button><h2 id="detailTitle">守護者</h2></div><div class="panel"><img id="detailArt" class="detail-art" alt="守護者"><h2 id="detailName"></h2><p id="detailCode" class="small"></p><p id="detailDesc" class="notice"></p><button id="registerBtn" class="action" onclick="registerCurrent()">図鑑に登録する</button><p id="registeredMessage" class="notice"></p><img id="detailCard" class="detail-card" alt="図鑑カード" style="display:none"></div></section>
 </main><script>
-const driveImage=id=>"https://drive.google.com/uc?export=view&id="+id;
+const driveImage=id=>({
+"1ezw6Ok1EVn3HDLLlvHlT97Ci5ZngduVx":"https://raw.githubusercontent.com/tsukadashogo5555-jpg/kodama-fire-encyclopedia/main/3BFFBBA9-DD08-4B88-A088-482F562E44F8.png",
+"1Q1QxiDMkJvtOvzw8ScQrHyWSXSUCEWvM":"https://raw.githubusercontent.com/tsukadashogo5555-jpg/kodama-fire-encyclopedia/main/IMG_8926.jpeg"
+}[id]||"https://drive.google.com/uc?export=view&id="+id);
 const characters=[
 {code:"KODAMA-001",name:"ホースドラ",art:driveImage("1ezw6Ok1EVn3HDLLlvHlT97Ci5ZngduVx"),card:driveImage("1Q1QxiDMkJvtOvzw8ScQrHyWSXSUCEWvM"),desc:"消防ホースをモチーフにした守護者。"},
 {code:"KODAMA-002",name:"ホースドレイク",art:driveImage("1vw4L4V54rRVNj-vzVSuL9sC17D17ll9Q"),card:driveImage("1p9HYU4_Kx0QXO5G-GAzjQ0gi9kIOOzvI"),desc:"消防ホースをモチーフにした守護者。"},
