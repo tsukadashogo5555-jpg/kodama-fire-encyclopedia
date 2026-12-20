@@ -1,68 +1,232 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>児玉郡市の守護者たち｜消防資機材図鑑</title><script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script><style>
-:root{--gold:#f4cf70}*{box-sizing:border-box}body{margin:0;background:linear-gradient(#071b43,#123d78,#07152f);color:white;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}.page{max-width:620px;margin:auto;padding:18px 16px 32px}.home-art{position:relative;width:100%;line-height:0}.home-art>img{display:block;width:100%;height:auto}.home-hit{position:absolute;left:12%;width:76%;border:0;background:transparent;padding:0;cursor:pointer}.home-count{top:49.5%;height:10%;display:flex;align-items:center;justify-content:center;color:#ffe17b;font-size:clamp(22px,6vw,42px);font-weight:900;text-shadow:0 2px 5px #00133d;transform: translateX(8%);}.home-book{top:61.8%;height:12%}.home-intro{top:76.2%;height:9%}.home-hit:focus-visible{outline:3px solid white;outline-offset:3px;border-radius:12px}.eyebrow{font-size:11px;letter-spacing:3px;color:var(--gold)}h1{font-size:25px}.subtitle{color:#e8d9ae}.count,.panel{margin:16px 0;padding:14px;border:1px solid var(--gold);border-radius:14px;background:#071b43cc;text-align:center}.count-number{font-size:30px;color:var(--gold);font-weight:bold}.menu{display:grid;gap:12px}.mainbtn,.subbtn,.action{width:100%;padding:15px;border:2px solid var(--gold);border-radius:14px;color:white;font-weight:bold}.mainbtn{background:linear-gradient(#d64a26,#8e1b12);font-size:20px}.subbtn{background:linear-gradient(#2867a7,#123d78)}.screen{display:none}.screen.active{display:block}.top{display:flex;gap:12px;align-items:center;margin:8px 0 18px}.back{background:#102f5d;color:white;border:1px solid var(--gold);padding:9px;border-radius:10px}h2{color:var(--gold);font-size:21px}.intro,.notice{font-size:13px;line-height:1.7}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.char{background:#102d58;color:white;border:1px solid var(--gold);border-radius:14px;padding:10px}.char img{width:100%;height:145px;object-fit:contain}.char-name{font-weight:bold}.char-status,.small{font-size:11px;color:#e8d9ae}.locked img{visibility:hidden}#reader{background:white;border-radius:12px;overflow:hidden}.action{background:#d9aa42;color:#17213a;margin-top:12px}.secondary{background:#173e70;color:white}input{width:100%;padding:13px;font-size:16px}.detail-art,.detail-card{width:100%;max-height:600px;object-fit:contain}.detail-card{margin-top:14px}#detailDesc{white-space:pre-wrap}@media(min-width:500px){.cards{grid-template-columns:repeat(3,1fr)}}
 
-/* ===== スマホ画面サイズ調整 ===== */
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>児玉郡市の守護者たち｜消防資機材図鑑</title>
+
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+<style>
+:root {
+  --gold: #f4cf70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+body {
+  background: #071b43;
+  color: white;
+  font-family: -apple-system, BlinkMacSystemFont, "Noto Sans JP", sans-serif;
+}
+
+.page {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 18px 16px 32px;
+}
+
+/* =========================
+   ホーム画面
+========================= */
 
 #home {
-  margin: -18px -16px 0;
-  min-height: 100svh;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #071b43;
+  z-index: 100;
 }
 
 #home .home-art {
-  width: 100vw;
-  height: 100svh;
-  position: relative;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  line-height: 0;
 }
 
 #home .home-art > img {
   display: block;
-}
-
-/* 登録数 */
-.home-count {
-  top: 44.5%;
-  height: 10%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #ffe17b;
-  font-size: clamp(22px, 6vw, 42px);
-  font-weight: 900;
-  text-shadow: 0 2px 5px #00133d;
-  transform: translateX(8%);
-}
-
-/* 冒険をはじめる */
-.home-adventure {
-  top: 56%;
-  height: 13%;
-}
-
-/* 図鑑を見る */
-.home-book {
-  top: 72%;
-  height: 11%;
-}
-
-/* 本部紹介 */
-.home-intro {
-  top: 84%;
-  height: 11%;
-}
   width: 100%;
   height: 100%;
   object-fit: fill;
 }
 
-/* 図鑑のキャラクター画像を大きくする */
+/* ホーム画面のタップ範囲 */
+
+.home-hit {
+  position: absolute;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 登録数 */
+
+.home-count {
+  position: absolute;
+  top: 59.5%;
+  left: 32%;
+  width: 36%;
+  height: 9%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffe17b;
+  font-size: clamp(22px, 6vw, 42px);
+  font-weight: 900;
+  text-shadow: 0 2px 5px #00133d;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* 冒険をはじめる */
+
+.home-adventure {
+  top: 59%;
+  left: 4%;
+  width: 92%;
+  height: 13%;
+}
+
+/* 図鑑を見る */
+
+.home-book {
+  top: 73%;
+  left: 7%;
+  width: 86%;
+  height: 12%;
+}
+
+/* 本部紹介 */
+
+.home-intro {
+  top: 85%;
+  left: 7%;
+  width: 86%;
+  height: 11%;
+}
+
+.home-hit:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* =========================
+   共通画面
+========================= */
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+.top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0 18px;
+}
+
+.back {
+  background: #102f5d;
+  color: white;
+  border: 1px solid var(--gold);
+  padding: 9px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+h2 {
+  color: var(--gold);
+  font-size: 21px;
+}
+
+.intro, .notice {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.panel {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  background: #071b43;
+  text-align: center;
+}
+
+/* =========================
+   ボタン
+========================= */
+
+.action {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  background: #d9aa42;
+  color: #17213a;
+  font-weight: bold;
+  margin-top: 12px;
+  font-size: 15px;
+}
+
+.action:disabled {
+  opacity: .5;
+}
+
+.secondary {
+  background: #173e70;
+  color: white;
+}
+
+/* =========================
+   図鑑
+========================= */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .char {
-  min-height: 0;
+  min-width: 0;
   height: 190px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
   padding: 8px;
+  background: #102d58;
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
 }
 
 .char img {
@@ -71,67 +235,650 @@
   object-fit: contain;
 }
 
-/* 図鑑の文字も見やすくする */
 .char-name {
   font-size: 18px;
+  font-weight: bold;
   margin-top: 8px;
 }
 
-.char-status {
-  font-size: 14px;
+.char-status, .small {
+  font-size: 13px;
+  color: #e8d9ae;
 }
 
-/* 詳細画面のイラストを大きくする */
+.locked img {
+  visibility: hidden;
+}
+
+/* =========================
+   QRコード
+========================= */
+
+#reader {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  width: 100%;
+}
+
+#reader video {
+  max-width: 100%;
+}
+
+/* =========================
+   詳細画面
+========================= */
+
 .detail-art {
   width: 100%;
   max-height: 75svh;
   object-fit: contain;
 }
-</style></head><body><main class="page">
-<section id="home" class="screen active">
-  <div class="home-art">
-    <img src="./home-new.webp.PNG" alt="児玉郡市の守護者たち 消防資機材図鑑">
 
-    <div class="home-hit home-count">
-      <span id="homeCount">0</span> / 20
+.detail-card {
+  width: 100%;
+  max-height: 600px;
+  object-fit: contain;
+  margin-top: 14px;
+}
+
+#detailDesc {
+  white-space: pre-wrap;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  font-size: 16px;
+}
+
+@media (min-width: 500px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<!-- ホーム画面 -->
+
+<section id="home" class="screen active">
+
+  <div class="home-art">
+
+    <img
+      src="./home-new.webp.PNG"
+      alt="児玉郡市の守護者たち 消防資機材図鑑"
+    >
+
+    <div class="home-count">
+      <span id="homeCount">0</span>&nbsp;/ 20
     </div>
 
-    <button class="home-hit home-adventure"
+    <button
+      class="home-hit home-adventure"
       aria-label="冒険をはじめる"
-      onclick="openAdventure()"></button>
+      onclick="openAdventure()">
+    </button>
 
-    <button class="home-hit home-book"
+    <button
+      class="home-hit home-book"
       aria-label="図鑑を見る"
-      onclick="showBook()"></button>
+      onclick="showBook()">
+    </button>
 
-    <button class="home-hit home-adventure" aria-label="冒険をはじめる" onclick="openAdventure()"></button>
-<button class="home-hit home-adventure" aria-label="冒険をはじめる" onclick="openAdventure()"></button>
-<button class="home-hit home-book" aria-label="図鑑を見る" onclick="showBook()"></button>
-<button class="home-hit home-intro" aria-label="児玉郡市広域消防本部紹介" onclick="show('intro')"></button>
+    <button
+      class="home-hit home-intro"
+      aria-label="児玉郡市広域消防本部紹介"
+      onclick="show('intro')">
+    </button>
+
   </div>
-</section><div class="home-art"><img src="./home-new.webp.PNG" alt="児玉郡市の守護者たち 消防資機材図鑑"><div class="home-hit home-count"><span id="homeCount">0</span> / 20</div><button class="home-hit home-book" aria-label="図鑑をみる" onclick="showBook()"></button><button class="home-hit home-intro" aria-label="児玉郡市広域消防本部紹介" onclick="show('intro')"></button></div></section>
-<section id="intro" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>児玉郡市広域消防本部紹介</h2></div><div class="panel"><p class="intro">児玉郡市広域消防本部の紹介ページです。</p><p class="notice">紹介内容は準備中です。</p></div></section>
-<section id="adventure" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>冒険をはじめる</h2></div><p class="intro">資機材の近くにあるQRコードをカメラで読み取ろう。</p><div class="panel"><div id="reader"></div><p id="scanMessage" class="notice">カメラの使用を許可してね。</p><button class="action" id="startScan" onclick="startScanner()">カメラを起動する</button><button class="action secondary" onclick="stopScanner();document.getElementById('manual').style.display='block'">QRコードが読み取れないとき</button></div><div id="manual" class="panel" style="display:none"><input id="manualCode" placeholder="KODAMA-001"><button class="action" onclick="discover(document.getElementById('manualCode').value)">コードを確認する</button></div></section>
-<section id="book" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>守護者図鑑</h2></div><p class="intro">発見した守護者を確認しよう。</p><div id="bookCards" class="cards"></div></section>
-<section id="detail" class="screen"><div class="top"><button class="back" onclick="showBook()">← 図鑑へ</button><h2 
-</main><script>
-const driveImage=id=>({
-"1ezw6Ok1EVn3HDLLlvHlT97Ci5ZngduVx":"https://raw.githubusercontent.com/tsukadashogo5555-jpg/kodama-fire-encyclopedia/main/3BFFBBA9-DD08-4B88-A088-482F562E44F8.png",
-"1Q1QxiDMkJvtOvzw8ScQrHyWSXSUCEWvM":"https://raw.githubusercontent.com/tsukadashogo5555-jpg/kodama-fire-encyclopedia/main/IMG_8926.jpeg"
-}[id]||"https://drive.google.com/uc?export=view&id="+id);
-const characters=[
-{code:"KODAMA-001",name:"ホースドラ",art:driveImage("1ezw6Ok1EVn3HDLLlvHlT97Ci5ZngduVx"),card:driveImage("1Q1QxiDMkJvtOvzw8ScQrHyWSXSUCEWvM"),desc:"消防ホースをモチーフにした守護者。"},
-{code:"KODAMA-002",name:"ホースドレイク",art:driveImage("1vw4L4V54rRVNj-vzVSuL9sC17D17ll9Q"),card:driveImage("1p9HYU4_Kx0QXO5G-GAzjQ0gi9kIOOzvI"),desc:"消防ホースをモチーフにした守護者。"},
-{code:"KODAMA-003",name:"ホースドラゴン",art:driveImage("1rhGnoqxa1fSufu79nOEo651XLJv94mYi"),card:driveImage("149pux-8T_-m3BeVWq8NZAt5knLtJRiyu"),desc:"消防ホースをモチーフにした守護者。"}];
-const dk="kodama_discovered_v2",rk="kodama_registered_v2";let discovered=load(dk),registered=load(rk),current=null,scanner=null,scanLock=false;
-function load(k){try{return JSON.parse(localStorage.getItem(k)||"[]")}catch(e){return []}}function save(){localStorage.setItem(dk,JSON.stringify(discovered));localStorage.setItem(rk,JSON.stringify(registered));updateCount()}function updateCount(){document.getElementById("homeCount").textContent=registered.length}
-function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}function goHome(){stopScanner();show("home");updateCount()}function openAdventure(){show("adventure");document.getElementById("manual").style.display="none"}function showBook(){stopScanner();renderBook();show("book")}
-function renderBook(){const a=document.getElementById("bookCards");a.innerHTML="";characters.forEach(c=>{let f=discovered.includes(c.code),r=registered.includes(c.code),b=document.createElement("button");b.className="char"+(f?"":" locked");b.innerHTML=`<img src="${c.art}" alt=""><div class="char-name">${f?c.name:"？？？？"}</div><div class="char-status">${r?"登録済み":f?"発見済み・未登録":"未発見"}</div>`;if(f)b.onclick=()=>openDetail(c);a.appendChild(b)})}
-function openDetail(c){current=c;document.getElementById("detailTitle").textContent=c.name;document.getElementById("detailName").textContent=c.name;document.getElementById("detailCode").textContent=c.code;document.getElementById("detailDesc").textContent=c.desc;let r=registered.includes(c.code);document.getElementById("registerBtn").style.display=r?"none":"block";document.getElementById("registeredMessage").textContent=r?"この守護者は図鑑に登録済みだよ！":"";document.getElementById("detailArt").src=c.art;let im=document.getElementById("detailCard");im.src=c.card;im.style.display=r?"block":"none";show("detail")}
-function discover(raw){let v=String(raw||"").trim().toUpperCase(),c=characters.find(x=>x.code===v||v.includes(x.code)||v===x.code.slice(-3));if(!c){let m=document.getElementById("scanMessage");if(m)m.textContent="このQRコードは登録されていないよ。";return}stopScanner();if(!discovered.includes(c.code)){discovered.push(c.code);save()}openDetail(c)}
-function registerCurrent(){if(!current)return;if(!registered.includes(current.code)){registered.push(current.code);save()}document.getElementById("registerBtn").style.display="none";document.getElementById("registeredMessage").textContent="登録完了！図鑑に守護者が追加されたよ！";let im=document.getElementById("detailCard");im.src=current.card;im.style.display="block"}
-function readQrParam(){let p=new URLSearchParams(location.search),id=p.get("id")||p.get("code");if(!id)return;let s=id.toUpperCase(),code=s.startsWith("KODAMA-")?s:"KODAMA-"+s.padStart(3,"0"),c=characters.find(x=>x.code===code);if(c){if(!discovered.includes(c.code)){discovered.push(c.code);save()}openDetail(c)}}
-async function startScanner(){if(!window.Html5Qrcode){document.getElementById("scanMessage").textContent="QR読み取り機能を読み込めません。";return}try{scanner=new Html5Qrcode("reader");document.getElementById("startScan").disabled=true;await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:230,height:230}},t=>{if(!scanLock){scanLock=true;discover(t)}},()=>{});document.getElementById("scanMessage").textContent="QRコードを読み取っています…"}catch(e){document.getElementById("scanMessage").textContent="カメラを起動できません。ブラウザのカメラ許可を確認してね。";document.getElementById("startScan").disabled=false}}
-function stopScanner(){if(scanner){let s=scanner;scanner=null;s.stop().then(()=>s.clear()).catch(()=>{})}scanLock=false;let b=document.getElementById("startScan");if(b)b.disabled=false}
-updateCount();readQrParam();
-</script></body></html>
+</section>
+
+
+<!-- 本部紹介 -->
+
+<section id="intro" class="screen">
+
+  <div class="top">
+    <button class="back" onclick="goHome()">← 戻る</button>
+    <h2>児玉郡市広域消防本部紹介</h2>
+  </div>
+
+  <div class="panel">
+    <p class="intro">
+      児玉郡市広域消防本部の紹介ページです。
+    </p>
+    <p class="notice">紹介内容は準備中です。</p>
+  </div>
+
+</section>
+
+
+<!-- 冒険・QRコード読み取り -->
+
+<section id="adventure" class="screen">
+
+  <div class="top">
+    <button class="back" onclick="goHome()">← 戻る</button>
+    <h2>冒険をはじめる</h2>
+  </div>
+
+  <p class="intro">
+    資機材の近くにあるQRコードをカメラで読み取ろう。
+  </p>
+
+  <div class="panel">
+
+    <div id="reader"></div>
+
+    <p id="scanMessage" class="notice">
+      カメラの使用を許可してね。
+    </p>
+
+    <button
+      class="action"
+      id="startScan"
+      onclick="startScanner()">
+      カメラを起動する
+    </button>
+
+    <button
+      class="action secondary"
+      onclick="showManual()">
+      QRコードが読み取れないとき
+    </button>
+
+  </div>
+
+  <div id="manual" class="panel" style="display:none">
+
+    <input
+      id="manualCode"
+      placeholder="KODAMA-001"
+    >
+
+    <button
+      class="action"
+      onclick="discover(document.getElementById('manualCode').value)">
+      コードを確認する
+    </button>
+
+  </div>
+
+</section>
+
+
+<!-- 図鑑 -->
+
+<section id="book" class="screen">
+
+  <div class="top">
+    <button class="back" onclick="goHome()">← 戻る</button>
+    <h2>守護者図鑑</h2>
+  </div>
+
+  <p class="intro">
+    発見した守護者を確認しよう。
+  </p>
+
+  <div id="bookCards" class="cards"></div>
+
+</section>
+
+
+<!-- 守護者詳細 -->
+
+<section id="detail" class="screen">
+
+  <div class="top">
+    <button class="back" onclick="showBook()">← 図鑑へ</button>
+    <h2 id="detailTitle">守護者</h2>
+  </div>
+
+  <div class="panel">
+
+    <img
+      id="detailArt"
+      class="detail-art"
+      alt="守護者"
+    >
+
+    <h2 id="detailName"></h2>
+
+    <p id="detailCode" class="small"></p>
+
+    <p id="detailDesc" class="notice"></p>
+
+    <button
+      id="registerBtn"
+      class="action"
+      onclick="registerCurrent()">
+      図鑑に登録する
+    </button>
+
+    <p id="registeredMessage" class="notice"></p>
+
+    <img
+      id="detailCard"
+      class="detail-card"
+      alt="図鑑カード"
+      style="display:none"
+    >
+
+  </div>
+
+</section>
+
+</main>
+
+
+<script>
+
+/* =========================
+   画像データ
+========================= */
+
+const driveImage = id => ({
+  "1ezw6Ok1EVn3HDLLlvHlT97Ci5ZngduVx":
+  "https://raw.githubusercontent.com/tsukadashogo5555-jpg/kodama-fire-encyclopedia/main/3BFFBBA9-DD08-4B88-A088-482F562E44F8.png",
+
+  "1Q1QxiDMkJvtOvzw8ScQrHyWSXSUCEWvM":
+  "https://raw.githubusercontent.com/tsukadashogo5555-jpg/kodama-fire-encyclopedia/main/IMG_8926.jpeg"
+
+}[id] || "https://drive.google.com/uc?export=view&id=" + id);
+
+
+/* =========================
+   守護者データ
+========================= */
+
+const characters = [
+
+  {
+    code: "KODAMA-001",
+    name: "ホースドラ",
+    art: driveImage("1ezw6Ok1EVn3HDLLlvHlT97Ci5ZngduVx"),
+    card: driveImage("1Q1QxiDMkJvtOvzw8ScQrHyWSXSUCEWvM"),
+    desc: "消防ホースをモチーフにした守護者。"
+  },
+
+  {
+    code: "KODAMA-002",
+    name: "ホースドレイク",
+    art: driveImage("1vw4L4V54rRVNj-vzVSuL9sC17D17ll9Q"),
+    card: driveImage("1p9HYU4_Kx0QXO5G-GAzjQ0gi9kIOOzvI"),
+    desc: "消防ホースをモチーフにした守護者。"
+  },
+
+  {
+    code: "KODAMA-003",
+    name: "ホースドラゴン",
+    art: driveImage("1rhGnoqxa1fSufu79nOEo651XLJv94mYi"),
+    card: driveImage("149pux-8T_-m3BeVWq8NZAt5knLtJRiyu"),
+    desc: "消防ホースをモチーフにした守護者。"
+  }
+
+];
+
+
+/* =========================
+   保存データ
+========================= */
+
+const dk = "kodama_discovered_v2";
+const rk = "kodama_registered_v2";
+
+function load(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key) || "[]");
+    return Array.isArray(data) ? data : [];
+  } catch(e) {
+    return [];
+  }
+}
+
+let discovered = load(dk);
+let registered = load(rk);
+
+let current = null;
+let scanner = null;
+let scanLock = false;
+
+
+/* 保存 */
+
+function save() {
+  localStorage.setItem(dk, JSON.stringify(discovered));
+  localStorage.setItem(rk, JSON.stringify(registered));
+  updateCount();
+}
+
+function updateCount() {
+  document.getElementById("homeCount").textContent =
+    registered.length;
+}
+
+
+/* =========================
+   画面切り替え
+========================= */
+
+function show(id) {
+
+  if (scanner && id !== "adventure") {
+    stopScanner();
+  }
+
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  stopScanner();
+  show("home");
+  updateCount();
+}
+
+function showBook() {
+  stopScanner();
+  renderBook();
+  show("book");
+}
+
+
+/* =========================
+   冒険開始
+========================= */
+
+function openAdventure() {
+  show("adventure");
+
+  document.getElementById("manual").style.display = "none";
+
+  document.getElementById("scanMessage").textContent =
+    "カメラを起動しています…";
+
+  startScanner();
+}
+
+function showManual() {
+  stopScanner();
+
+  document.getElementById("manual").style.display =
+    "block";
+}
+
+
+/* =========================
+   図鑑表示
+========================= */
+
+function renderBook() {
+
+  const area = document.getElementById("bookCards");
+
+  area.innerHTML = "";
+
+  characters.forEach(c => {
+
+    const found = discovered.includes(c.code);
+    const done = registered.includes(c.code);
+
+    const button = document.createElement("button");
+
+    button.className = "char" +
+      (found ? "" : " locked");
+
+    button.innerHTML = `
+      <img src="${c.art}" alt="">
+      <div class="char-name">
+        ${found ? c.name : "？？？？"}
+      </div>
+      <div class="char-status">
+        ${done ? "登録済み" :
+          found ? "発見済み・未登録" : "未発見"}
+      </div>
+    `;
+
+    if (found) {
+      button.onclick = () => openDetail(c);
+    }
+
+    area.appendChild(button);
+
+  });
+}
+
+
+/* =========================
+   詳細画面
+========================= */
+
+function openDetail(c) {
+
+  current = c;
+
+  document.getElementById("detailTitle").textContent = c.name;
+  document.getElementById("detailName").textContent = c.name;
+  document.getElementById("detailCode").textContent = c.code;
+  document.getElementById("detailDesc").textContent = c.desc;
+  document.getElementById("detailArt").src = c.art;
+
+  const done = registered.includes(c.code);
+
+  document.getElementById("registerBtn").style.display =
+    done ? "none" : "block";
+
+  document.getElementById("registeredMessage").textContent =
+    done ? "この守護者は図鑑に登録済みだよ！" : "";
+
+  const card = document.getElementById("detailCard");
+
+  card.src = c.card;
+  card.style.display = done ? "block" : "none";
+
+  show("detail");
+}
+
+
+/* =========================
+   QRコードから発見
+========================= */
+
+function discover(raw) {
+
+  let value = String(raw || "").trim().toUpperCase();
+
+  try {
+    const url = new URL(value);
+
+    const id =
+      url.searchParams.get("id") ||
+      url.searchParams.get("code");
+
+    if (id) {
+      value = id.toUpperCase();
+    }
+
+  } catch(e) {}
+
+  if (/^\d{1,3}$/.test(value)) {
+    value = "KODAMA-" + value.padStart(3, "0");
+  }
+
+  const c = characters.find(x =>
+    x.code === value || value.includes(x.code)
+  );
+
+  if (!c) {
+
+    const message = document.getElementById("scanMessage");
+
+    if (message) {
+      message.textContent =
+        "このQRコードは登録されていないよ。";
+    }
+
+    scanLock = false;
+    return;
+  }
+
+  stopScanner();
+
+  if (!discovered.includes(c.code)) {
+    discovered.push(c.code);
+    save();
+  }
+
+  openDetail(c);
+}
+
+
+/* =========================
+   図鑑登録
+========================= */
+
+function registerCurrent() {
+
+  if (!current) return;
+
+  if (!registered.includes(current.code)) {
+    registered.push(current.code);
+    save();
+  }
+
+  document.getElementById("registerBtn").style.display =
+    "none";
+
+  document.getElementById("registeredMessage").textContent =
+    "登録完了！図鑑に守護者が追加されたよ！";
+
+  const card = document.getElementById("detailCard");
+
+  card.src = current.card;
+  card.style.display = "block";
+}
+
+
+/* =========================
+   QRカメラ起動
+========================= */
+
+async function startScanner() {
+
+  if (scanner) return;
+
+  if (!window.Html5Qrcode) {
+
+    document.getElementById("scanMessage").textContent =
+      "QR読み取り機能を読み込めません。";
+
+    return;
+  }
+
+  const button = document.getElementById("startScan");
+  const message = document.getElementById("scanMessage");
+
+  try {
+
+    scanLock = false;
+
+    scanner = new Html5Qrcode("reader");
+
+    button.disabled = true;
+
+    await scanner.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: { width: 230, height: 230 }
+      },
+      text => {
+        if (!scanLock) {
+          scanLock = true;
+          discover(text);
+        }
+      },
+      () => {}
+    );
+
+    message.textContent =
+      "QRコードを読み取っています…";
+
+  } catch(e) {
+
+    scanner = null;
+
+    message.textContent =
+      "カメラを起動できません。ブラウザのカメラ許可を確認してね。";
+
+    button.disabled = false;
+  }
+}
+
+
+/* =========================
+   カメラ停止
+========================= */
+
+function stopScanner() {
+
+  const oldScanner = scanner;
+
+  scanner = null;
+  scanLock = false;
+
+  const button = document.getElementById("startScan");
+
+  if (button) {
+    button.disabled = false;
+  }
+
+  if (oldScanner) {
+    oldScanner.stop()
+      .then(() => oldScanner.clear())
+      .catch(() => {});
+  }
+}
+
+
+/* =========================
+   QRコード付きURL
+========================= */
+
+function readQrParam() {
+
+  const params = new URLSearchParams(location.search);
+
+  const id =
+    params.get("id") ||
+    params.get("code");
+
+  if (!id) return;
+
+  discover(id);
+}
+
+
+/* =========================
+   初期処理
+========================= */
+
+updateCount();
+readQrParam();
+
+</script>
+
+</body>
+</html>
