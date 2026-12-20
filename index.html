@@ -91,7 +91,27 @@
   object-fit: contain;
 }
 </style></head><body><main class="page">
-<section id="home" class="screen active"><div class="home-art"><img src="./home-new.webp.PNG" alt="児玉郡市の守護者たち 消防資機材図鑑"><div class="home-hit home-count"><span id="homeCount">0</span> / 20</div><button class="home-hit home-book" aria-label="図鑑をみる" onclick="showBook()"></button><button class="home-hit home-intro" aria-label="児玉郡市広域消防本部紹介" onclick="show('intro')"></button></div></section>
+<section id="home" class="screen active">
+  <div class="home-art">
+    <img src="./home-new.webp.PNG" alt="児玉郡市の守護者たち 消防資機材図鑑">
+
+    <div class="home-hit home-count">
+      <span id="homeCount">0</span> / 20
+    </div>
+
+    <button class="home-hit home-adventure"
+      aria-label="冒険をはじめる"
+      onclick="openAdventure()"></button>
+
+    <button class="home-hit home-book"
+      aria-label="図鑑を見る"
+      onclick="showBook()"></button>
+
+    <button class="home-hit home-intro"
+      aria-label="児玉郡市広域消防本部紹介"
+      onclick="show('intro')"></button>
+  </div>
+</section><div class="home-art"><img src="./home-new.webp.PNG" alt="児玉郡市の守護者たち 消防資機材図鑑"><div class="home-hit home-count"><span id="homeCount">0</span> / 20</div><button class="home-hit home-book" aria-label="図鑑をみる" onclick="showBook()"></button><button class="home-hit home-intro" aria-label="児玉郡市広域消防本部紹介" onclick="show('intro')"></button></div></section>
 <section id="intro" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>児玉郡市広域消防本部紹介</h2></div><div class="panel"><p class="intro">児玉郡市広域消防本部の紹介ページです。</p><p class="notice">紹介内容は準備中です。</p></div></section>
 <section id="adventure" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>冒険をはじめる</h2></div><p class="intro">資機材の近くにあるQRコードをカメラで読み取ろう。</p><div class="panel"><div id="reader"></div><p id="scanMessage" class="notice">カメラの使用を許可してね。</p><button class="action" id="startScan" onclick="startScanner()">カメラを起動する</button><button class="action secondary" onclick="stopScanner();document.getElementById('manual').style.display='block'">QRコードが読み取れないとき</button></div><div id="manual" class="panel" style="display:none"><input id="manualCode" placeholder="KODAMA-001"><button class="action" onclick="discover(document.getElementById('manualCode').value)">コードを確認する</button></div></section>
 <section id="book" class="screen"><div class="top"><button class="back" onclick="goHome()">← 戻る</button><h2>守護者図鑑</h2></div><p class="intro">発見した守護者を確認しよう。</p><div id="bookCards" class="cards"></div></section>
