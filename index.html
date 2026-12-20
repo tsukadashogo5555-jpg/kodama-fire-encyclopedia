@@ -3,7 +3,6 @@
 
 /* ===== スマホ画面サイズ調整 ===== */
 
-/* ホーム画面をスマホの画面いっぱいにする */
 #home {
   margin: -18px -16px 0;
   min-height: 100svh;
@@ -11,12 +10,48 @@
 
 #home .home-art {
   width: 100vw;
-  max-width: none;
-  height: 112svh;
+  height: 100svh;
   position: relative;
 }
 
 #home .home-art > img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+/* 登録数 */
+.home-count {
+  top: 44.5%;
+  height: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffe17b;
+  font-size: clamp(22px, 6vw, 42px);
+  font-weight: 900;
+  text-shadow: 0 2px 5px #00133d;
+  transform: translateX(8%);
+}
+
+/* 冒険をはじめる */
+.home-adventure {
+  top: 56%;
+  height: 13%;
+}
+
+/* 図鑑を見る */
+.home-book {
+  top: 72%;
+  height: 11%;
+}
+
+/* 本部紹介 */
+.home-intro {
+  top: 84%;
+  height: 11%;
+}
   width: 100%;
   height: 100%;
   object-fit: fill;
